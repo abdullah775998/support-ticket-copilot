@@ -96,6 +96,8 @@ uv pip install --link-mode copy --python .venv/Scripts/python.exe playwright
 
 ## Deploy the Streamlit demo
 
+[Open the public Streamlit demo](https://abdullah775998-support-ticket-copilot.streamlit.app/).
+
 1. Push the project to the intended GitHub repository. Confirm that `.local/`, `.env` and `.streamlit/secrets.toml` are absent from the published tree.
 2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and choose **Create app**. Choose the GitHub repository, its release branch, and `app.py` as the main file path. In **Advanced settings**, select **Python 3.12**. The service installs the pinned packages in root-level `requirements.txt`. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 3. In **Advanced settings → Secrets**, add `GROQ_MODEL = "openai/gpt-oss-20b"` and `GROQ_API_KEY` using a key from a GroqCloud Free organization. For an existing app, use **App settings → Secrets**. Enter the key directly in that dashboard. [.streamlit/secrets.example.toml](.streamlit/secrets.example.toml) · [Streamlit secrets guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
@@ -109,7 +111,11 @@ For the same startup locally, install `requirements.txt` in Python 3.12 and run:
 
 ## Deploy the full website
 
-[Hugging Face Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker) is a Render alternative for the FastAPI website. Use CPU Basic, Python 3.12, `web-requirements.txt`, and run Uvicorn on `0.0.0.0:7860`. Add `DATABASE_URL` as a Space secret for durable reviews and keep Groq credentials in Space secrets. The free Space disk is ephemeral. [Space hardware and storage](https://huggingface.co/docs/hub/spaces-overview)
+### Vercel Hobby with Neon Free
+
+Import this repository into a personal Vercel Hobby project for the fictional, non-commercial demo. The included Python configuration selects `web.server:app`, installs the pinned web dependencies, and keeps `app.py` available on Streamlit Community Cloud. [Vercel FastAPI guide](https://vercel.com/docs/frameworks/backend/fastapi) · [Hobby plan](https://vercel.com/docs/plans/hobby)
+
+In the Vercel project settings, set `DATABASE_URL` to the private pooled PostgreSQL connection string from your Neon Free project. Set `GROQ_API_KEY` and `GROQ_MODEL` as server-side environment variables for live drafting. Deploy, open `/api/health`, and save and reopen an approved review from a second deployment of the same application in the same browser. Use the included Vercel address and stay within each service's free limits.
 
 ### Render blueprint
 

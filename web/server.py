@@ -81,7 +81,7 @@ def now():
 async def lifespan(app):
     url = os.getenv("DATABASE_URL")
     if not url:
-        if os.getenv("RENDER"):
+        if os.getenv("RENDER") or os.getenv("VERCEL"):
             raise RuntimeError(
                 "Configure a persistent PostgreSQL DATABASE_URL before deploying."
             )
@@ -126,7 +126,7 @@ async def browser_session(req: Request, call_next):
             token,
             httponly=True,
             samesite="lax",
-            secure=bool(os.getenv("RENDER")) or req.url.scheme == "https",
+            secure=bool(os.getenv("RENDER") or os.getenv("VERCEL")) or req.url.scheme == "https",
             max_age=30 * 86400,
         )
     response.headers["Cache-Control"] = "private, no-store"
