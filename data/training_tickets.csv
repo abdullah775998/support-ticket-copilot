@@ -1,0 +1,137 @@
+ticket,category,cohort
+My speaker arrived broken and the casing is split.,Damaged item,original
+The parcel was crushed and there is a dent in the laptop lid.,Damaged item,original
+The headphones snapped in the box. I need a replacement.,Damaged item,original
+My order showed up damaged. Where should I send photos of the packaging?,Damaged item,original
+The box arrived intact but the tablet screen was shattered.,Damaged item,original
+The headset ear cup has a cracked hinge straight out of the package.,Damaged item,original
+The power bank will not turn on and the USB port is bent from transit.,Damaged item,original
+The delivered keyboard has a broken key and a damaged corner.,Damaged item,original
+I'd like to return an unopened webcam for a refund.,Returns,original
+I changed my mind about the microphone. Can I send it back?,Returns,original
+Can I exchange a working keyboard for a different layout?,Returns,original
+I bought the wrong monitor size and still have the original packaging.,Returns,original
+What's the return deadline for unused earbuds?,Returns,original
+The webcam works fine but I decided to return it.,Returns,original
+Where do I get a return label for a purchase I no longer want?,Returns,original
+Is an opened software license eligible for a change-of-mind refund?,Returns,original
+My parcel is late and the tracking page has not moved.,Shipping delay,original
+The delivery estimate passed yesterday but nothing has arrived.,Shipping delay,original
+The carrier marked the package delivered and I cannot find it.,Shipping delay,original
+My order is stuck at the sorting facility. When will it ship?,Shipping delay,original
+The tracking link says in transit for the whole week.,Shipping delay,original
+The package missed its estimated arrival date.,Shipping delay,original
+Can you trace the shipment? The courier has not updated tracking.,Shipping delay,original
+The delivery status still says out for delivery two days later.,Shipping delay,original
+My credit card was charged twice for a single order.,Billing error,original
+The invoice shows the wrong price and the total is higher than checkout.,Billing error,original
+I see two pending transactions for my headset purchase.,Billing error,original
+I was billed an extra fifteen dollars after applying a coupon.,Billing error,original
+There's a duplicate settled card payment on my statement.,Billing error,original
+The amount debited does not match the order confirmation.,Billing error,original
+Is the second line on my bank statement a pending authorization or a second charge?,Billing error,original
+There's an unexpected fee on my receipt and I want the billing team to check it.,Billing error,original
+The glass on my watch was chipped under the protective film.,Damaged item,expansion
+I sat on the controller after using it; can the shell be repaired?,Damaged item,expansion
+My parcel looked fine until I noticed the lens rattling inside the camera.,Damaged item,expansion
+A pin is missing from the charging plug right out of the wrapping.,Damaged item,expansion
+I tipped water over my new keypad last night. What repair service do you offer?,Damaged item,expansion
+The mounting bracket snapped before I could attach it.,Damaged item,expansion
+The speaker cone has a tear straight from the factory carton.,Damaged item,expansion
+Can I submit pictures of a dent I discovered on unpacking?,Damaged item,expansion
+A loose screw fell out when I lifted the printer from its box.,Damaged item,expansion
+Someone stepped on the tablet a week after purchase. Can you fix it?,Damaged item,expansion
+The stand was bent on arrival so the display leans to one side.,Damaged item,expansion
+The first earbud has a split seam and the second has no sound.,Damaged item,expansion
+My phone slipped onto concrete after it had been working fine.,Damaged item,expansion
+A corner of the dock is missing; the padded envelope was torn.,Damaged item,expansion
+An adapter prong came twisted and won't fit a socket.,Damaged item,expansion
+Which photos do you need to assess a cracked monitor?,Damaged item,expansion
+The package was dry but the electronics inside show water damage.,Damaged item,expansion
+The ceramic base broke into pieces during transport.,Damaged item,expansion
+A hinge tore away when I first opened the laptop.,Damaged item,expansion
+My dog chewed through the cable after delivery. Is repair an option?,Damaged item,expansion
+I can hear shattered glass in the unopened box.,Damaged item,expansion
+Returning would be awkward; can you assess a replacement for the broken part?,Damaged item,expansion
+One foot of the turntable was sheared off in the carton.,Damaged item,expansion
+I accidentally knocked the projector off its shelf. Can support arrange a repair?,Damaged item,expansion
+The sealed lens I bought as a gift is the wrong mount.,Returns,expansion
+We ended up with a spare hub. Can we send the unused one back?,Returns,expansion
+Do I need a label from you before posting a change-of-mind parcel?,Returns,expansion
+I still have the receipt but recycled the original carton. Can I return it?,Returns,expansion
+How long can I keep an unopened purchase before deciding?,Returns,expansion
+I peeled the seal off the installer disc. Is a refund possible?,Returns,expansion
+My code has already been activated but I ordered the wrong edition.,Returns,expansion
+The tablet is exactly as advertised; I'd just prefer a smaller one.,Returns,expansion
+I'd like to undo this purchase; the seal is intact.,Returns,expansion
+I mailed back my keyboard. When does the warehouse inspect it?,Returns,expansion
+Does an unused gift qualify for the standard return window?,Returns,expansion
+I started using the subscription key and now want my money back.,Returns,expansion
+"My replacement arrived, so I no longer need the spare I bought.",Returns,expansion
+I haven't scratched the code card. How do I return the software box?,Returns,expansion
+I wanted silver but selected charcoal. Can I exchange this?,Returns,expansion
+Can I use my own postage to send unwanted headphones back?,Returns,expansion
+The courier has the returned unit. Is the refund issued after inspection?,Returns,expansion
+Where do I print the paperwork to send an unused item back?,Returns,expansion
+Can my unopened birthday present be returned without its outer sleeve?,Returns,expansion
+Are sale purchases covered by the change-of-mind window?,Returns,expansion
+I activated this game on the wrong account; can I return the license?,Returns,expansion
+Nothing broke; I ordered two mice and need just one.,Returns,expansion
+Will you accept a sealed box after a month?,Returns,expansion
+My camera doesn't suit my workflow. I'd like to request a return.,Returns,expansion
+The driver took a delivery photo of a different doorstep.,Shipping delay,expansion
+My parcel hasn't left the regional depot in four working days.,Shipping delay,expansion
+"The courier closed the tracking entry, but the building concierge has nothing.",Shipping delay,expansion
+The predicted arrival was Friday and I am still waiting.,Shipping delay,expansion
+Where should I look if proof of delivery shows an empty lobby?,Shipping delay,expansion
+My order keeps changing from out for delivery to processing.,Shipping delay,expansion
+Can someone ask the carrier where my parcel went?,Shipping delay,expansion
+The tracking barcode hasn't been scanned since collection.,Shipping delay,expansion
+My neighbor signed for something else; my order remains missing.,Shipping delay,expansion
+No updates since the customs checkpoint. When can you open a trace?,Shipping delay,expansion
+The delivery van left without dropping off the package.,Shipping delay,expansion
+My estimated slot expired and there isn't a new one.,Shipping delay,expansion
+Do I wait a day before reporting a delivered parcel missing?,Shipping delay,expansion
+The tracking page says label created even though it shipped last week.,Shipping delay,expansion
+My apartment number is correct; the delivery photograph isn't my building.,Shipping delay,expansion
+The distribution centre has had my order all weekend with no scan.,Shipping delay,expansion
+The parcel tracker shows the same stop every morning.,Shipping delay,expansion
+Support said it was in transit. Is there an updated ETA?,Shipping delay,expansion
+The box is missing from our mailroom despite the delivery notification.,Shipping delay,expansion
+What details do you need to follow up a late package?,Shipping delay,expansion
+Three business days have passed with the parcel at the same hub.,Shipping delay,expansion
+Is there a way to trace a shipment marked complete?,Shipping delay,expansion
+The courier missed two promised delivery slots.,Shipping delay,expansion
+Tracking shows a signature I don't recognize. Where is my order?,Shipping delay,expansion
+My bank lists a settled debit and a temporary hold for the same camera.,Billing error,expansion
+Both payments cleared even though I only checked out once.,Billing error,expansion
+The discount appeared in the basket but disappeared from the amount billed.,Billing error,expansion
+I have two receipt lines for a single card transaction. Can you compare them?,Billing error,expansion
+The payment captured was higher than the price on my confirmation email.,Billing error,expansion
+When will the authorization hold expire?,Billing error,expansion
+One purchase deducted money from my account twice.,Billing error,expansion
+Do you need screenshots of both posted charges to investigate?,Billing error,expansion
+The statement total is six dollars above the agreed amount.,Billing error,expansion
+My invoice includes a fee that checkout never showed.,Billing error,expansion
+One transaction says processing and another says complete. Was I billed twice?,Billing error,expansion
+Could you reconcile the debit with my emailed total?,Billing error,expansion
+"The promotion was accepted, yet the full price was taken.",Billing error,expansion
+My bank confirmed both withdrawals have settled for the one headset.,Billing error,expansion
+The captured sum is lower than the confirmation. Which amount is correct?,Billing error,expansion
+What information should I send about mismatched totals?,Billing error,expansion
+Two payments appeared on different days for the same reference.,Billing error,expansion
+Did you bill me for shipping even though the quote included delivery?,Billing error,expansion
+My pending card hold is still there after a week.,Billing error,expansion
+A coupon reduced my order to fifty but the card shows sixty.,Billing error,expansion
+Why was the same sale posted twice?,Billing error,expansion
+I got a second debit after the first one had cleared.,Billing error,expansion
+Please check the amount on this receipt against the order record.,Billing error,expansion
+At checkout the sales tax was smaller than the final debit.,Billing error,expansion
+The invoice is odd too but first I need help with the cracked case inside the carton.,Damaged item,mixed
+It arrived late and dented. My priority is getting the dent assessed.,Damaged item,mixed
+There is a duplicate debit as well. Please start by sending a return label for the unused keyboard.,Returns,mixed
+The parcel was delayed but now I have two headsets. How can I return the spare?,Returns,mixed
+I want a refund eventually. For now can you find my missing delivery?,Shipping delay,mixed
+The price was off as well but first I need an update on the stalled shipment.,Shipping delay,mixed
+The box was torn too. Right now please check why the payment posted twice.,Billing error,mixed
+Delivery took a week longer than expected and the coupon did not apply. Please fix the bill first.,Billing error,mixed

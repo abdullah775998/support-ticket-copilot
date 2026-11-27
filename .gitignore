@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+*.sqlite*
+graphify-out/
+.local/
+.ruff_cache/
+.venv-*/
+*.db
+*.db-shm
+*.db-wal
+*.dpapi
+.pytest_cache/

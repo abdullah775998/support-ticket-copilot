@@ -1,0 +1,970 @@
+{
+  "training": 136,
+  "cases": [
+    {
+      "ticket": "My headphones arrived broken. Can I get a replacement?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-on-arrival",
+        "damaged-items#damage-after-delivery"
+      ],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-on-arrival",
+        "damaged-items#damage-after-delivery",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "There is a crack across the display after unboxing. I think it was damaged in transit.",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I dropped the delivered speaker yesterday and broke the housing. Is that treated as shipping damage?",
+      "category": "Damaged item",
+      "baseline": "Shipping delay",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-after-delivery",
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "damaged-items#damage-after-delivery"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-after-delivery",
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Can I still return an unused projector I received twenty days ago?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#change-of-mind-returns",
+        "shipping-delays#delivered-but-missing",
+        "returns#opened-software"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I redeemed the code for this software license, then decided I want a refund. Is the purchase eligible for return?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "returns#opened-software"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Nothing is wrong with the mouse. I just want a return label because I ordered the wrong style.",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The tracking status has shown no movement since Monday. Could you trace my order?",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The courier says my parcel was delivered this morning, but I haven't received it. What should I check?",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#delivered-but-missing",
+        "returns#change-of-mind-returns"
+      ],
+      "expected": [
+        "shipping-delays#delivered-but-missing"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The estimated delivery date has passed and my package is still in transit.",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Two separate payments for my order have posted to the same card. Can you review the duplicate charge?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges",
+        "billing-errors#incorrect-amount",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges",
+        "billing-errors#incorrect-amount",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I was charged $89 but the checkout confirmation says $79. How can I have the amount corrected?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "billing-errors#incorrect-amount"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Will the pending authorization disappear? My card shows it alongside the posted payment.",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges",
+        "billing-errors#incorrect-amount"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I opened the mixer and the front panel was cracked before I plugged it in.",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "returns#opened-software"
+      ],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": false,
+      "alternate": [
+        "returns#opened-software",
+        "damaged-items#damage-on-arrival",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "My desk lamp fell while I was moving house. Can the bent frame be fixed?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [],
+      "expected": [
+        "damaged-items#damage-after-delivery"
+      ],
+      "hit": false,
+      "alternate": [],
+      "alternate_hit": false
+    },
+    {
+      "ticket": "The box reached me with the handle already broken. How do I document this?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": false,
+      "alternate": [
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": false
+    },
+    {
+      "ticket": "A child pulled the cord and the device hit the tiles weeks after it arrived.",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "damaged-items#damage-after-delivery"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "A damaged recorder came today. Is a picture of the shipping carton useful?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I crushed the shell in my backpack long after unboxing it. What are my options?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-after-delivery"
+      ],
+      "expected": [
+        "damaged-items#damage-after-delivery"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-after-delivery",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The screen was shattered inside a pristine shipping box. Who reviews a replacement?",
+      "category": "Damaged item",
+      "baseline": "Damaged item",
+      "prediction": "Damaged item",
+      "sources": [
+        "damaged-items#damage-on-arrival",
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "expected": [
+        "damaged-items#damage-on-arrival"
+      ],
+      "hit": true,
+      "alternate": [
+        "damaged-items#damage-on-arrival",
+        "damaged-items#damage-after-delivery",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The tripod is still unused but someone gifted me the same model. How do I send it back?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#change-of-mind-returns",
+        "shipping-delays#delivered-but-missing",
+        "billing-errors#incorrect-amount"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "shipping-delays#delivered-but-missing",
+        "returns#opened-software"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Is a digital key refundable once the installer accepted it?",
+      "category": "Returns",
+      "baseline": "Damaged item",
+      "prediction": "Returns",
+      "sources": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "expected": [
+        "returns#opened-software"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Does the warehouse check my unused purchase before releasing the refund?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#change-of-mind-returns",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software",
+        "billing-errors#incorrect-amount"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The disc itself is untouched but I opened the software package. Does that matter?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "returns#opened-software"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "May I post an unwanted purchase before I receive the return label?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#change-of-mind-returns",
+        "billing-errors#duplicate-charges",
+        "returns#opened-software"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#change-of-mind-returns",
+        "returns#opened-software",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "My boxed software is factory sealed. Can it go through the normal returns process?",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#opened-software",
+        "damaged-items#damage-after-delivery",
+        "returns#change-of-mind-returns"
+      ],
+      "expected": [
+        "returns#opened-software"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "damaged-items#damage-after-delivery"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "I kept my amplifier for five weeks unopened and would like to send it back.",
+      "category": "Returns",
+      "baseline": "Returns",
+      "prediction": "Returns",
+      "sources": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "returns#change-of-mind-returns"
+      ],
+      "hit": true,
+      "alternate": [
+        "returns#opened-software",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "My tracking scan hasn't changed for several working days. Can anyone contact the carrier?",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "returns#change-of-mind-returns"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "A notification says delivery complete, but there's no parcel in the safe place.",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-after-delivery"
+      ],
+      "expected": [
+        "shipping-delays#delivered-but-missing"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The courier missed the estimated date and can't give a new arrival time.",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The delivery photo shows the wrong doormat; our household didn't receive anything.",
+      "category": "Shipping delay",
+      "baseline": "Billing error",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#delivered-but-missing",
+        "returns#change-of-mind-returns",
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "expected": [
+        "shipping-delays#delivered-but-missing"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "My shipment is going between two depots and the expected arrival has passed.",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "Tracking says delivered. Should I ask the building manager before reporting it lost?",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#delivered-but-missing",
+        "damaged-items#damage-on-arrival",
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "expected": [
+        "shipping-delays#delivered-but-missing"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "No movement for a working week since dispatch. Can support request a trace?",
+      "category": "Shipping delay",
+      "baseline": "Shipping delay",
+      "prediction": "Shipping delay",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "returns#change-of-mind-returns",
+        "billing-errors#incorrect-amount"
+      ],
+      "expected": [
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "hit": true,
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing",
+        "returns#change-of-mind-returns"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "One card entry has cleared while another is sitting on hold for the same purchase.",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges",
+        "damaged-items#damage-on-arrival",
+        "damaged-items#damage-after-delivery"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The bank debit exceeds the total I confirmed in the cart. What proof is needed?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#incorrect-amount",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "billing-errors#incorrect-amount"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#incorrect-amount",
+        "damaged-items#damage-on-arrival",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "The same invoice was paid twice and both entries are final.",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "My emailed order says 54 dollars but the statement shows 64. Can you investigate?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#incorrect-amount",
+        "shipping-delays#late-or-stalled-shipment",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "expected": [
+        "billing-errors#incorrect-amount"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "There are two settled purchases with one order number. Which dates should I send?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment",
+        "damaged-items#damage-on-arrival"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "A price adjustment shown at checkout didn't carry through to the amount taken.",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges"
+      ],
+      "expected": [
+        "billing-errors#incorrect-amount"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate_hit": true
+    },
+    {
+      "ticket": "How many business days can a pending authorization sit beside a completed payment?",
+      "category": "Billing error",
+      "baseline": "Billing error",
+      "prediction": "Billing error",
+      "sources": [
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment",
+        "returns#change-of-mind-returns"
+      ],
+      "expected": [
+        "billing-errors#duplicate-charges"
+      ],
+      "hit": true,
+      "alternate": [
+        "billing-errors#duplicate-charges",
+        "shipping-delays#late-or-stalled-shipment",
+        "billing-errors#incorrect-amount"
+      ],
+      "alternate_hit": true
+    }
+  ],
+  "total": 40,
+  "baseline_hits": 37,
+  "category_hits": 40,
+  "retrieval_hits": 37,
+  "mixed": [
+    {
+      "ticket": "The statement looks too high and my display arrived chipped. First can you help me document the damage?",
+      "category": "Damaged item",
+      "prediction": "Damaged item"
+    },
+    {
+      "ticket": "My box came late and the glass is broken. Please arrange a damage review before checking the delay.",
+      "category": "Damaged item",
+      "prediction": "Damaged item"
+    },
+    {
+      "ticket": "The tracking link was broken too but my priority is to return the unopened unit I no longer want.",
+      "category": "Returns",
+      "prediction": "Returns"
+    },
+    {
+      "ticket": "One charge may be pending. Before looking at that can we sort out the unwanted sealed purchase?",
+      "category": "Returns",
+      "prediction": "Returns"
+    },
+    {
+      "ticket": "The checkout total seems wrong as well. Please first trace the shipment that never appeared.",
+      "category": "Shipping delay",
+      "prediction": "Billing error"
+    },
+    {
+      "ticket": "I might send it back later but right now the courier lost the parcel. Can you locate it?",
+      "category": "Shipping delay",
+      "prediction": "Shipping delay"
+    },
+    {
+      "ticket": "My item has a scratch too. Before discussing repairs please investigate the second settled debit.",
+      "category": "Billing error",
+      "prediction": "Billing error"
+    },
+    {
+      "ticket": "I will ask about a return tomorrow. Today I need help reconciling my invoice with the bank total.",
+      "category": "Billing error",
+      "prediction": "Billing error"
+    }
+  ],
+  "mixed_hits": 7,
+  "alternate_hits": 38,
+  "outside": [
+    {
+      "ticket": "Do you sponsor chess tournaments?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "Can I work as a designer at your company?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "What are the opening hours of the downtown shop?",
+      "sources": [
+        "returns#opened-software",
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate": []
+    },
+    {
+      "ticket": "Does your printer have a Linux driver?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "Which camera lens works best at night?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "How do I reset my account password?",
+      "sources": [],
+      "alternate": [
+        "billing-errors#incorrect-amount",
+        "billing-errors#duplicate-charges"
+      ]
+    },
+    {
+      "ticket": "Can I pay using airline miles?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "Can you deliver a workshop on photography?",
+      "sources": [
+        "shipping-delays#delivered-but-missing"
+      ],
+      "alternate": [
+        "shipping-delays#delivered-but-missing",
+        "shipping-delays#late-or-stalled-shipment"
+      ]
+    },
+    {
+      "ticket": "I need a VAT registration certificate for my business.",
+      "sources": [
+        "shipping-delays#late-or-stalled-shipment",
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate": [
+        "shipping-delays#late-or-stalled-shipment",
+        "billing-errors#duplicate-charges"
+      ]
+    },
+    {
+      "ticket": "Do you sell gift vouchers for birthdays?",
+      "sources": [],
+      "alternate": []
+    },
+    {
+      "ticket": "Who wrote the music in your product video?",
+      "sources": [
+        "returns#opened-software"
+      ],
+      "alternate": []
+    },
+    {
+      "ticket": "Can I split a purchase across two cards?",
+      "sources": [
+        "billing-errors#duplicate-charges"
+      ],
+      "alternate": [
+        "billing-errors#duplicate-charges"
+      ]
+    }
+  ],
+  "categories": {
+    "Damaged item": {
+      "cases": 10,
+      "baseline": 9,
+      "expanded": 10,
+      "hit": 7
+    },
+    "Returns": {
+      "cases": 10,
+      "baseline": 9,
+      "expanded": 10,
+      "hit": 10
+    },
+    "Shipping delay": {
+      "cases": 10,
+      "baseline": 9,
+      "expanded": 10,
+      "hit": 10
+    },
+    "Billing error": {
+      "cases": 10,
+      "baseline": 10,
+      "expanded": 10,
+      "hit": 10
+    }
+  },
+  "checklist_cases": 20,
+  "omissions": 12,
+  "detected": 12,
+  "complete": 10,
+  "flagged": 2
+}

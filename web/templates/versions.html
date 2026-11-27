@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Policy versions · Support Ticket Copilot{% endblock %}
+{% block assets %}<script defer src="/assets/revisions.js"></script>{% endblock %}
+{% block content %}<div class="wrap interior">
+<div class="pagehead"><div class="eyebrow">Workspace handbook</div><h1>Policy versions</h1><p>Revise a Markdown document and see which saved reviews use earlier wording. Changes apply to this browser’s workspace.</p></div>
+<div class="desk-grid"><section class="panel"><h2>Revise a policy</h2>
+<form method="get"><label for="document">Document</label><select name="document" id="document">{% for id,title in documents.items() %}<option value="{{id}}" {% if id==document %}selected{% endif %}>{{title}}</option>{% endfor %}</select><button class="secondary">Load document</button></form>
+<form id="revision-form" data-document="{{document}}" data-version="{{latest}}">
+<label for="upload">Import Markdown file</label><input id="upload" type="file" accept=".md,.markdown,text/markdown,text/plain">
+<label for="markdown">Document text · version {{latest}}</label><textarea id="markdown" rows="12" maxlength="40000" required>{{source}}</textarea>
+<button class="secondary">Preview changes</button></form>
+<div id="preview-diff"></div><button type="button" id="publish" class="btn" hidden>Publish to workspace</button>
+<p id="action-message" role="status"></p></section>
+<div><section class="panel"><h2>Impact on saved reviews</h2>
+<p class="muted">Compared with active handbook version {{latest}}.</p>
+{% for item in affected %}<p><a href="/workspace/{{item.id}}">{{item.ticket}}</a><br><small>{{item.reason}}</small></p>{% else %}<p>No saved evidence differs from the active handbook.</p>{% endfor %}</section>
+<section class="panel"><h2>Version history</h2>
+<form method="get"><input type="hidden" name="document" value="{{document}}"><label for="revision">Published version</label><select id="revision" name="revision">{% for v in range(latest,0,-1) %}<option value="{{v}}" {% if v==selected %}selected{% endif %}>Version {{v}}</option>{% endfor %}</select><button class="secondary">View changes</button></form>
+{% for change in diff %}<article><h3>{{change.heading}}</h3><p class="policy-diff">{% for op,chunk in change.chunks %}{% if op=='del' %}<del>{{chunk}}</del>{% elif op=='ins' %}<ins>{{chunk}}</ins>{% else %}{{chunk}}{% endif %}{% endfor %}</p></article>{% else %}<p>Version 1 is the bundled handbook.</p>{% endfor %}
+</section></div></div></div>{% endblock %}

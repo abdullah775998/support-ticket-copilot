@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Evaluation · Support Ticket Copilot{% endblock %}
+{% block content %}
+<div class="wrap interior">
+  <div class="pagehead"><div class="eyebrow">Offline evaluation</div><h1>Inside the test set</h1>
+    <p>Compare two classifiers on the same {{report.total}} fictional tickets. Open a ticket to see which policy passages the search returned.</p></div>
+  <div class="case-stats"><div><strong>{{report.baseline_hits}} / {{report.total}}</strong>Original classifier · 32 training tickets</div>
+    <div><strong>{{report.category_hits}} / {{report.total}}</strong>Expanded classifier · {{report.training}} training tickets</div></div>
+  <section class="panel"><h2>Compare retrieval methods</h2>
+  <p>Across {{report.total}} held-out tickets, BM25 found an expected passage {{report.retrieval_hits}} times and character n-grams with training-ticket terminology found one {{report.alternate_hits}} times. Both search the bundled handbook.</p>
+  <form method="get"><label for="query">Try a fictional question</label><input id="query" name="query" maxlength="4000" required value="{{query}}"><button class="secondary">Compare passages</button></form>
+  {% if rankings %}<div class="rank-grid">{% for method,ids in rankings.items() %}<div><h3>{{method}}</h3><ol>{% for id in ids %}<li><a href="/policies?bundled=true#{{id.replace('#','-')}}">{{id}}</a></li>{% else %}<li>No passages returned.</li>{% endfor %}</ol></div>{% endfor %}</div>{% endif %}
+  <details><summary>Out-of-scope probes ({{report.outside|length}})</summary><p>Any returned passage is a false positive for these questions.</p>
+  {% for probe in report.outside %}<p><strong>{{probe.ticket}}</strong><br>BM25: {{probe.sources|length}} · Character: {{probe.alternate|length}} returned</p>{% endfor %}</details></section>
+  <section class="panel"><h2>Retrieval results</h2><p>Search found an expected passage in its first three results for {{report.retrieval_hits}} of {{report.total}} tickets.</p>
+    <form action="/evaluation" method="get">
+      <label for="eval-category">Category</label><select name="category" id="eval-category"><option value="">All categories</option>
+      {% for label in categories %}<option {% if category == label %}selected{% endif %}>{{label}}</option>{% endfor %}</select>
+      <label><input type="checkbox" name="misses" value="true" {% if misses %}checked{% endif %}> Show current classifier or retrieval misses only</label>
+      <button class="secondary">Apply filters</button>
+    </form>
+    <p class="muted">{{cases|length}} matching tickets</p>
+    {% for case in cases %}<details class="eval-ticket"><summary>{{case.ticket}}</summary>
+      <p>Expected category <b>{{case.category}}</b> · Original prediction <b>{{case.baseline}}</b> · Expanded prediction <b>{{case.prediction}}</b></p>
+      <p>Expected source {% for id in case.expected %}<a href="/policies?bundled=true#{{id.replace('#','-')}}">{{id}}</a> {% endfor %}</p>
+      <div class="rank-grid"><div><h3>BM25</h3><ol>{% for id in case.sources %}<li><a href="/policies?bundled=true#{{id.replace('#','-')}}">{{id}}</a></li>{% else %}<li>No passages retrieved.</li>{% endfor %}</ol>
+      </div><div><h3>Character + terminology</h3><ol>{% for id in case.alternate %}<li><a href="/policies?bundled=true#{{id.replace('#','-')}}">{{id}}</a></li>{% else %}<li>No passages returned.</li>{% endfor %}</ol></div></div>
+    </details>{% endfor %}
+  </section>
+  <section class="panel"><h2>Tickets with two issues</h2><p>The classifier matched the customer’s stated priority in {{report.mixed_hits}}/{{report.mixed|length}} separate fictional cases.</p>
+  {% for c in report.mixed %}<details><summary>{{c.ticket}}</summary><p>Requested priority: {{c.category}} · Predicted: {{c.prediction}}</p></details>{% endfor %}</section>
+  <section class="checklist-metrics"><h2>Checklist results</h2><p>Across {{report.checklist_cases}} labeled drafts, the wording checks flagged {{report.detected}} of {{report.omissions}} labeled omissions. They also flagged {{report.flagged}} of {{report.complete}} complete replies. A reviewer can recognize paraphrases the wording checks miss.</p></section>
+</div>
+{% endblock %}

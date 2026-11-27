@@ -1,0 +1,41 @@
+"id","ticket","category","acceptable_passage_ids"
+"damage-window","My headphones arrived broken. Can I get a replacement?","Damaged item","damaged-items#damage-on-arrival"
+"damage-transit","There is a crack across the display after unboxing. I think it was damaged in transit.","Damaged item","damaged-items#damage-on-arrival"
+"damage-later","I dropped the delivered speaker yesterday and broke the housing. Is that treated as shipping damage?","Damaged item","damaged-items#damage-after-delivery"
+"return-window","Can I still return an unused projector I received twenty days ago?","Returns","returns#change-of-mind-returns"
+"return-key","I redeemed the code for this software license, then decided I want a refund. Is the purchase eligible for return?","Returns","returns#opened-software"
+"return-label","Nothing is wrong with the mouse. I just want a return label because I ordered the wrong style.","Returns","returns#change-of-mind-returns"
+"shipping-stalled","The tracking status has shown no movement since Monday. Could you trace my order?","Shipping delay","shipping-delays#late-or-stalled-shipment"
+"shipping-missing","The courier says my parcel was delivered this morning, but I haven't received it. What should I check?","Shipping delay","shipping-delays#delivered-but-missing"
+"shipping-late","The estimated delivery date has passed and my package is still in transit.","Shipping delay","shipping-delays#late-or-stalled-shipment"
+"billing-posted","Two separate payments for my order have posted to the same card. Can you review the duplicate charge?","Billing error","billing-errors#duplicate-charges"
+"billing-wrong-amount","I was charged $89 but the checkout confirmation says $79. How can I have the amount corrected?","Billing error","billing-errors#incorrect-amount"
+"billing-pending","Will the pending authorization disappear? My card shows it alongside the posted payment.","Billing error","billing-errors#duplicate-charges"
+extended-1-1,I opened the mixer and the front panel was cracked before I plugged it in.,Damaged item,damaged-items#damage-on-arrival
+extended-1-2,My desk lamp fell while I was moving house. Can the bent frame be fixed?,Damaged item,damaged-items#damage-after-delivery
+extended-1-3,The box reached me with the handle already broken. How do I document this?,Damaged item,damaged-items#damage-on-arrival
+extended-1-4,A child pulled the cord and the device hit the tiles weeks after it arrived.,Damaged item,damaged-items#damage-after-delivery
+extended-1-5,A damaged recorder came today. Is a picture of the shipping carton useful?,Damaged item,damaged-items#damage-on-arrival
+extended-1-6,I crushed the shell in my backpack long after unboxing it. What are my options?,Damaged item,damaged-items#damage-after-delivery
+extended-1-7,The screen was shattered inside a pristine shipping box. Who reviews a replacement?,Damaged item,damaged-items#damage-on-arrival
+extended-2-1,The tripod is still unused but someone gifted me the same model. How do I send it back?,Returns,returns#change-of-mind-returns
+extended-2-2,Is a digital key refundable once the installer accepted it?,Returns,returns#opened-software
+extended-2-3,Does the warehouse check my unused purchase before releasing the refund?,Returns,returns#change-of-mind-returns
+extended-2-4,The disc itself is untouched but I opened the software package. Does that matter?,Returns,returns#opened-software
+extended-2-5,May I post an unwanted purchase before I receive the return label?,Returns,returns#change-of-mind-returns
+extended-2-6,My boxed software is factory sealed. Can it go through the normal returns process?,Returns,returns#opened-software
+extended-2-7,I kept my amplifier for five weeks unopened and would like to send it back.,Returns,returns#change-of-mind-returns
+extended-3-1,My tracking scan hasn't changed for several working days. Can anyone contact the carrier?,Shipping delay,shipping-delays#late-or-stalled-shipment
+extended-3-2,"A notification says delivery complete, but there's no parcel in the safe place.",Shipping delay,shipping-delays#delivered-but-missing
+extended-3-3,The courier missed the estimated date and can't give a new arrival time.,Shipping delay,shipping-delays#late-or-stalled-shipment
+extended-3-4,The delivery photo shows the wrong doormat; our household didn't receive anything.,Shipping delay,shipping-delays#delivered-but-missing
+extended-3-5,My shipment is going between two depots and the expected arrival has passed.,Shipping delay,shipping-delays#late-or-stalled-shipment
+extended-3-6,Tracking says delivered. Should I ask the building manager before reporting it lost?,Shipping delay,shipping-delays#delivered-but-missing
+extended-3-7,No movement for a working week since dispatch. Can support request a trace?,Shipping delay,shipping-delays#late-or-stalled-shipment
+extended-4-1,One card entry has cleared while another is sitting on hold for the same purchase.,Billing error,billing-errors#duplicate-charges
+extended-4-2,The bank debit exceeds the total I confirmed in the cart. What proof is needed?,Billing error,billing-errors#incorrect-amount
+extended-4-3,The same invoice was paid twice and both entries are final.,Billing error,billing-errors#duplicate-charges
+extended-4-4,My emailed order says 54 dollars but the statement shows 64. Can you investigate?,Billing error,billing-errors#incorrect-amount
+extended-4-5,There are two settled purchases with one order number. Which dates should I send?,Billing error,billing-errors#duplicate-charges
+extended-4-6,A price adjustment shown at checkout didn't carry through to the amount taken.,Billing error,billing-errors#incorrect-amount
+extended-4-7,How many business days can a pending authorization sit beside a completed payment?,Billing error,billing-errors#duplicate-charges

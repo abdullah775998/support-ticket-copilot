@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Policy library · Support Ticket Copilot{% endblock %}
+{% block content %}
+<div class="wrap interior">
+  <div class="pagehead"><div class="eyebrow">Fictional store handbook</div><h1>Policy library</h1><p>Handbook version {{version}}. Read the passages used to support a reply. <a href="/policy-versions">Manage versions and inspect impact</a>.</p></div>
+  <div class="library">
+    <aside><nav class="contents" aria-label="Policy contents"><h2>Contents</h2>{% for title,group in passages|groupby('title') %}<a href="#{{group[0].id.replace('#','-')}}">{{title}} <span aria-hidden="true">↘</span></a>{% endfor %}</nav></aside>
+    <div>{% for title,group in passages|groupby('title') %}<section class="chapter" data-reveal><h2>{{title}}</h2>
+      {% for p in group %}<article class="panel passage" id="{{p.id.replace('#','-')}}"><h3>{{p.heading}}</h3><p>{{p.text}}</p></article>{% endfor %}
+    </section>{% endfor %}</div>
+  </div>
+</div>
+{% endblock %}

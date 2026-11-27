@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Ticket review · Support Ticket Copilot{% endblock %}
+{% block assets %}<script defer src="/assets/checklist.js"></script>{% endblock %}
+{% block content %}
+<div class="wrap interior" id="review" data-id="{{item.id}}" data-version="{{item.version}}">
+  <a class="back" href="/workspace">← All saved reviews</a>
+  <div class="pagehead"><div class="eyebrow">Ticket review</div><h1>{{item.category}}</h1></div>
+  <blockquote class="quote">{{item.ticket}}</blockquote>
+  <div class="work-tools"><a href="/workspace/{{item.id}}/feedback">Record a correction</a> · <a href="/policy-versions">Policy impact report</a></div>
+  {% if changed %}<section class="panel change-notice"><h2>Policy wording has changed</h2>
+    <p>The saved evidence below differs from handbook version {{handbook_version}}. Refreshing archives the saved review, keeps its saved wording for editing and reopens it for approval.</p>
+    <button id="refresh-evidence" class="secondary" data-handbook="{{handbook_version}}">Refresh evidence for review</button></section>{% endif %}
+  {% if archived %}<details class="review-archive"><summary>Previous review snapshots ({{archived|length}})</summary>
+    {% for old in archived %}<article><h3>Revision {{old.version}} · {{old.status}}</h3><p>{{old.reply or 'No saved reply'}}</p>
+    {% for p in old.evidence %}<p><strong>{{p.heading}}{% if p.id in old.citations %} · cited{% endif %}</strong><br>{{p.text}}</p>{% endfor %}</article>{% endfor %}</details>{% endif %}
+  <div class="review-grid">
+    <section><div class="rowhead"><h2>Policy evidence</h2><span class="count">{{item.evidence|length}}</span></div>
+      {% for p in item.evidence %}<article class="panel passage" data-reveal><div class="eyebrow">{{p.title}}</div><h3>{{p.heading}}</h3><p>{{p.text}}</p>
+        {% if p.id in item.citations %}<span class="tag">Cited by generated draft</span>{% endif %}
+        {% if p.id in active_ids %}<a class="source-link" href="/policies#{{p.id.replace('#','-')}}">Open current policy section ↗</a>{% else %}<span class="muted">Removed from the active handbook</span>{% endif %}
+      </article>{% else %}<p class="empty">No matching policy. Review the question manually.</p>{% endfor %}
+    </section>
+    <section class="panel editor">
+      <div class="rowhead"><h2>Reply review</h2><span class="tag">{{item.status}}</span></div>
+      {% if online and item.evidence %}<button class="secondary" id="generate">Generate draft</button>
+        <dialog id="confirm-draft" aria-labelledby="replace-title">
+          <h2 id="replace-title">Replace this reply?</h2>
+          <p>Generating a new draft will replace the text currently in the editor.</p>
+          <form method="dialog" class="actions">
+            <button class="secondary" value="cancel" autofocus>Keep my reply</button>
+            <button class="btn" value="replace">Generate new draft</button>
+          </form>
+        </dialog>{% elif not online %}<p class="notice">AI drafting is offline. You can write and save a reply using the evidence.</p>{% endif %}
+      <form id="reply-form"><label for="reply">Reply to customer</label><textarea id="reply" rows="7" maxlength="8000" required>{{item.reply}}</textarea>
+        <div class="actions"><button class="secondary" value="save">Save edit</button><button class="btn" value="approve">Approve reply</button></div>
+      </form>
+      {% if checks %}
+      <section id="policy-checklist" aria-labelledby="checklist-title">
+        <h3 id="checklist-title">Policy checklist</h3>
+        <p class="muted">Compare your wording with one retrieved passage. A wording match still needs human review.</p>
+        <label for="check-source">Policy section to check</label>
+        <select id="check-source">{% for p in item.evidence if p.id in checks %}<option value="{{p.id}}" {% if p.id == item.citations|first %}selected{% endif %}>{{p.heading}}</option>{% endfor %}</select>
+        <ul id="check-results"></ul>
+        <p id="check-message" aria-live="polite"></p>
+        <script type="application/json" id="check-rules">{{checks|tojson}}</script>
+      </section>
+      {% endif %}
+      {% if item.evidence|length > checks|length %}<p class="muted">Compare revised passages directly with the reply. Wording checks cover the bundled policy text.</p>{% endif %}
+      <p class="feedback" role="status"></p>
+      {% if item.reply %}<p class="muted">Reply source · {{ {'retained':'Previous review wording','manual':'Reviewer','edited':'Reviewer-edited AI draft','generated':'Groq draft'}[item.origin] }}</p>{% endif %}
+      <details><summary>Delete this ticket</summary><p>This removes the saved ticket and reply from this workspace.</p><button id="delete" class="secondary">Confirm deletion</button></details>
+    </section>
+  </div>
+</div>
+{% endblock %}

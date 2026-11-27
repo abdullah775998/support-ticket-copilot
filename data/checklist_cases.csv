@@ -1,0 +1,21 @@
+id,passage_id,ticket,reply,missing
+damage-date,damaged-items#damage-on-arrival,My headphones came broken.,Please share the order number and send clear photos of the damaged item and its packaging.,Delivery date
+damage-done,damaged-items#damage-on-arrival,My order arrived yesterday. Order #24531.,We need pictures of the damaged product and the box.,
+damage-pack,damaged-items#damage-on-arrival,I received it on June 12. The lens was cracked.,What is your order ID? Please attach a photo of the damaged item.,Photo of the packaging
+damage-mention,damaged-items#damage-on-arrival,I placed the order yesterday. The speaker is dented.,The reporting window starts on the delivery date. Please provide the order number and photos of the damaged item and packaging.,Delivery date
+repair-done,damaged-items#damage-after-delivery,I dropped it at home.,We can look into repair options.,
+repair-missing,damaged-items#damage-after-delivery,Can you fix a cracked case?,Please contact our team.,Repair options
+return-window,returns#change-of-mind-returns,Can I send this back?,Is it unused and in its original box?,Return window
+return-done,returns#change-of-mind-returns,Can I send this back?,Unused items in their original packaging can be returned within thirty calendar days.,
+software-done,returns#opened-software,I bought the wrong software.,Has the key been redeemed or the package opened?,
+software-missing,returns#opened-software,Could this game be returned?,Please tell us your order number.,Seal or redemption status
+stalled-done,shipping-delays#late-or-stalled-shipment,Tracking hasn't moved.,What is your order reference? We can request a carrier trace.,
+stalled-order,shipping-delays#late-or-stalled-shipment,Any updates on my parcel?,Support can request a trace.,Order number
+missing-wait,shipping-delays#delivered-but-missing,My mailroom is empty.,Check safe places and anyone who accepted a parcel.,Wait before reporting
+missing-done,shipping-delays#delivered-but-missing,Where is my package?,"Check the delivery photo and ask your household. If still missing after 24 hours, send the tracking status and order number.",
+duplicate-done,billing-errors#duplicate-charges,I was charged twice.,"Could you confirm your order number, whether both transactions posted, and their dates and amounts?",
+duplicate-incomplete,billing-errors#duplicate-charges,I was charged twice.,Please send your order ID and tell us if one payment is pending.,Charge dates|Charge amounts
+mismatch-done,billing-errors#incorrect-amount,The amounts differ.,"Please share the order number, checkout total, and amount on your statement.",
+mismatch-incomplete,billing-errors#incorrect-amount,I think the invoice is incorrect.,What is the statement amount?,Order number|Confirmed total
+paraphrase,returns#change-of-mind-returns,What is the deadline?,"It must be unused, in the carton it originally came in, within thirty days of delivery.",
+paraphrase-price,billing-errors#incorrect-amount,The amount is wrong.,"Please share the order reference, how much you agreed to pay and the sum your bank actually debited.",

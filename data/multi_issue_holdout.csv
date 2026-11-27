@@ -1,0 +1,9 @@
+ticket,category
+"The statement looks too high and my display arrived chipped. First can you help me document the damage?",Damaged item
+"My box came late and the glass is broken. Please arrange a damage review before checking the delay.",Damaged item
+"The tracking link was broken too but my priority is to return the unopened unit I no longer want.",Returns
+"One charge may be pending. Before looking at that can we sort out the unwanted sealed purchase?",Returns
+"The checkout total seems wrong as well. Please first trace the shipment that never appeared.",Shipping delay
+"I might send it back later but right now the courier lost the parcel. Can you locate it?",Shipping delay
+"My item has a scratch too. Before discussing repairs please investigate the second settled debit.",Billing error
+"I will ask about a return tomorrow. Today I need help reconciling my invoice with the bank total.",Billing error

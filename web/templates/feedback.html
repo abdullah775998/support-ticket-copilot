@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reviewer feedback · Support Ticket Copilot{% endblock %}
+{% block assets %}<script defer src="/assets/revisions.js"></script>{% endblock %}
+{% block content %}<div class="wrap interior"><div class="pagehead"><div class="eyebrow">Workspace learning</div><h1>Reviewer feedback</h1><p>Inspect corrections alongside the original prediction, then compare a candidate classifier against the current one.</p></div>
+<div class="desk-grid"><section class="panel"><h2>Saved corrections</h2>
+{% for e in entries|reverse %}<details class="eval-ticket"><summary>{{e.ticket}}</summary><p>Original category: {{e.prediction}}. Saved revision {{e.version}}.</p>
+{% if e.correct_category %}<p>Correct category: {{e.correct_category}}</p>{% endif %}{% if e.correct_source %}<p>Correct source: {{e.correct_source}}</p>{% endif %}{% if e.missing_detail %}<p>Missing detail: {{e.missing_detail}}</p>{% endif %}<a href="/workspace/{{e.ticket_id}}">Open review</a></details>{% else %}<p>Open a saved ticket and select <b>Record a correction</b> to add your first example.</p>{% endfor %}
+</section><section class="panel"><h2>Classifier experiment</h2><p>Train a temporary candidate with the latest category correction per ticket text. Compare both models on 16 separate labeled examples. Source corrections and notes are available in the export.</p>
+<div class="actions"><button id="experiment" class="btn">Run comparison</button><a href="/api/feedback/export">Export corrections</a></div>
+<p id="action-message" role="status"></p></section></div></div>{% endblock %}

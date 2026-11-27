@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block assets %}
+<link rel="stylesheet" href="/assets/landing.css">
+<script defer src="/assets/landing.js"></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="lead">
+      <div class="eyebrow"><i class="dot"></i> AI-assisted support desk</div>
+      <h1><span>Every reply</span> <span>starts with</span> <em>evidence.</em></h1>
+      <p>Turn a customer ticket into a policy-backed reply. Inspect the source, refine the wording, and make the final call.</p>
+      <div class="actions"><a class="btn accent" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a><a class="quiet" href="/case-study">Explore the case study</a></div>
+    </div>
+    <figure class="preview" aria-label="A customer ticket paired with its policy evidence">
+      <div class="scene-label"><span class="dot"></span> Ticket / evidence</div>
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="deck">
+        <div class="sheet ticket">
+          <div class="eyebrow"><span class="document-icon" aria-hidden="true"></span> Sample customer ticket</div>
+          <blockquote>“My headphones arrived broken. Can I get a replacement?”</blockquote>
+          <span class="tag">Damaged item</span>
+        </div>
+        <div class="sheet source">
+          <div class="eyebrow"><span aria-hidden="true">↳</span> Policy excerpt</div>
+          <h2>Damage on arrival</h2>
+          <p>Report an item that arrived damaged within <mark>14 calendar days</mark> of delivery.</p>
+          <a href="/policies?bundled=true#damaged-items-damage-on-arrival">Read the full policy <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap hero-foot"><a class="scroll-link" href="#workflow"><span aria-hidden="true">↓</span> How it works</a><div class="rule"></div></div>
+</section>
+<section id="workflow" class="wrap section">
+  <div class="sectionhead" data-reveal><div><div class="eyebrow">Review workflow</div><h2>From question to decision</h2></div><p>Follow one ticket from the customer’s first question to a saved reply.</p></div>
+  <div class="steps">
+    <article data-reveal><span class="glyph" aria-hidden="true">↳</span><h3>Classify the ticket</h3><p>A small trained model sorts fictional requests into four support categories.</p></article>
+    <article data-reveal><span class="glyph" aria-hidden="true">≋</span><h3>Inspect the source</h3><p>Search covers every policy. Read the exact passage that supports the customer’s next step.</p></article>
+    <article data-reveal><span class="glyph" aria-hidden="true">✓</span><h3>Review and save</h3><p>Write a reply or request an AI draft. Edit and approve it in your browser’s workspace.</p></article>
+  </div>
+</section>
+<section class="wrap measure" data-reveal>
+  <div><div class="eyebrow">Offline evaluation</div><h2>How did it perform?</h2><a href="/evaluation">Read the evaluation ↗</a></div>
+  <div><strong>{{report.category_hits}} / {{report.total}}</strong><span>Tickets classified correctly</span></div>
+  <div><strong>{{report.retrieval_hits}} / {{report.total}}</strong><span>Expected policy in the top three</span></div>
+</section>
+{% endblock %}

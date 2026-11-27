@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Record correction · Support Ticket Copilot{% endblock %}
+{% block assets %}<script defer src="/assets/revisions.js"></script>{% endblock %}
+{% block content %}<div class="wrap interior"><a href="/workspace/{{item.id}}">← Ticket review</a>
+<div class="pagehead"><h1>Record a correction</h1><p>{{item.ticket}}</p></div>
+<section class="panel"><p>Predicted category <b>{{item.category}}</b>. Retrieved sections: {% for p in item.evidence %}{{p.heading}}{{", " if not loop.last}}{% else %}none{% endfor %}.</p>
+<form id="annotation" data-id="{{item.id}}" data-version="{{item.version}}">
+<label for="correct-category">Correct category</label><select id="correct-category"><option value="">No category correction</option>{% for c in categories if c!=item.category %}<option>{{c}}</option>{% endfor %}</select>
+<label for="correct-source">Which policy should have been used?</label><select id="correct-source"><option value="">No source correction</option><option value="outside-policy">No applicable policy</option>{% for p in passages %}<option value="{{p.id}}">{{p.title}} · {{p.heading}}</option>{% endfor %}</select>
+<label for="missing-detail">Missing policy detail</label><textarea id="missing-detail" rows="3" maxlength="2000"></textarea>
+<button class="btn">Save correction</button></form><p id="action-message" role="status"></p></section></div>{% endblock %}

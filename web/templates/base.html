@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A support review desk for fictional tickets, cited policy evidence and human approval.">
+  <meta name="theme-color" content="#111b3b">
+  <title>{% block title %}Support Ticket Copilot{% endblock %}</title>
+  <link rel="preload" href="/assets/fonts/manrope/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+  {% block assets %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Support Ticket Copilot</a>
+    <div class="navlinks">
+      <a href="/policies" {% if page=='policies' %}aria-current="page"{% endif %}>Policies</a>
+      <a href="/case-study" {% if page=='case' %}aria-current="page"{% endif %}>Case study</a>
+      <a class="navcta" href="/workspace" {% if page=='workspace' %}aria-current="page"{% endif %}>Workspace <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer><div class="wrap foot-inner">
+  <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Support Ticket Copilot</a><p>A portfolio project for evidence-backed customer support.</p></div>
+  <nav aria-label="Footer"><a href="/policies">Policy library</a><a href="/case-study">Engineering notes</a><a href="/evaluation">Evaluation</a><a href="/docs">API reference</a>{% if repo_url %}<a href="{{repo_url}}">GitHub repository</a>{% endif %}</nav>
+</div></footer>
+</body>
+</html>

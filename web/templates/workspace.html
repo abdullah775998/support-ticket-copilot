@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Workspace · Support Ticket Copilot{% endblock %}
+{% block content %}
+<div class="wrap interior">
+  <div class="pagehead"><div class="eyebrow"><i class="dot"></i> Review desk</div><h1>Your workspace</h1><p>Start with a fictional ticket or pick up a saved review.</p></div>
+  <nav class="actions work-tools" aria-label="Workspace tools"><a href="/policy-versions">Policy versions and impact</a><a href="/feedback">Reviewer feedback</a><a href="/evaluation">Compare retrieval</a></nav>
+  <div class="desk-grid">
+    <section class="panel composer">
+      <h2>Open a ticket</h2>
+      <form id="new-ticket" data-id="{{nonce}}">
+        <label for="sample">Sample ticket</label><select id="sample">{% for label,text in samples %}<option value="{{text}}">{{label}}</option>{% endfor %}</select>
+        <label for="ticket">Fictional customer ticket</label><textarea id="ticket" required maxlength="4000" rows="5">{{samples[0][1]}}</textarea>
+        <button class="btn">Analyze and save ticket <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="feedback" role="status"></p>
+    </section>
+    <section class="inbox" data-reveal>
+      <div class="rowhead"><h2>Saved reviews</h2><span class="count">{{rows|length}}</span></div>
+      <p class="muted">Available in this browser while its workspace cookie is active.</p>
+      {% if rows %}<ul class="records">{% for row in rows %}<li><a href="/workspace/{{row.id}}"><div class="record-meta"><small>{{row.category}}</small><b class="tag">{{row.status}}</b></div><span>{{row.ticket}}</span></a></li>{% endfor %}</ul>
+      {% else %}<div class="empty"><span class="empty-mark" aria-hidden="true">▤</span><p>Your first ticket will appear here after analysis.</p></div>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

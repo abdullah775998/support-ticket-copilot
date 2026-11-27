@@ -1,0 +1,3 @@
+"id","ticket","category","acceptable_passage_ids","expected_draft_status","expected_follow_up"
+"delivery-date-missing","The new headphones showed up broken. What do I need to provide to request a replacement?","Damaged item","damaged-items#damage-on-arrival","needs_information","Ask when the order arrived."
+"outside-policy","Do you sponsor chess tournaments?","","","insufficient_evidence",""

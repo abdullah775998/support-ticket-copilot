@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Engineering case study · Support Ticket Copilot{% endblock %}
+{% block content %}
+<div class="wrap interior">
+  <div class="pagehead casehead"><div class="eyebrow">Engineering case study</div><h1>Building a policy-backed <em>support desk.</em></h1><p>A damaged delivery and a change-of-mind return have different deadlines. How does a reviewer find the right rule before promising a replacement?</p></div>
+  <div class="library">
+    <aside><nav class="contents" aria-label="Case study contents"><h2>In this study</h2><a href="#pipeline">Ticket lifecycle ↘</a><a href="#results">Evaluation ↘</a><a href="#tradeoffs">Trade-offs ↘</a><a href="#storage">Storage ↘</a></nav></aside>
+    <article class="essay">
+      <section id="pipeline"><h2>How a ticket travels</h2><ol class="pipeline">
+        <li><strong>Classify</strong>FastAPI passes the ticket to a TF-IDF classifier trained with logistic regression.</li>
+        <li><strong>Retrieve</strong>SQLite ranks passages across every policy. A mistaken category can still lead to the right evidence.</li>
+        <li><strong>Draft</strong>The database stores the ticket and its evidence snapshot. A reviewer can write a reply or request a Groq draft with source IDs.</li>
+        <li><strong>Review</strong>The service checks citation IDs. The reviewer checks the claims, edits the wording and saves the decision.</li>
+      </ol></section>
+      <section id="results" data-reveal><h2>What the evaluation found</h2><div class="case-stats"><div><strong>{{report.category_hits}}/{{report.total}}</strong>Correct categories</div><div><strong>{{report.retrieval_hits}}/{{report.total}}</strong>Retrieval hits in the top three</div></div><p>The classifier trained on {{report.training}} fictional tickets. The original training set scored {{report.baseline_hits}}/{{report.total}} on the same held-out examples. Search still missed damage reports written in unfamiliar terms.</p><a href="/evaluation">Explore all evaluation tickets</a></section>
+      <section id="tradeoffs"><h2>Trade-offs</h2><p>Keyword search keeps retrieval inexpensive and inspectable. Unfamiliar paraphrases can miss the right passage. This small synthetic evaluation leaves real-world performance open.</p></section>
+      <section id="storage"><h2>Where the data lives</h2><p>Each browser gets an anonymous workspace cookie. Saved reviews survive a refresh. Clearing the cookie loses access to them. Approving a fictional reply records the decision inside the demo.</p><div class="actions"><a class="btn" href="/workspace">Try the review workflow</a><a class="quiet" href="/docs">API reference</a></div></section>
+    </article>
+  </div>
+</div>
+{% endblock %}
