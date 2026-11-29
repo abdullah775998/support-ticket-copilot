@@ -10,8 +10,8 @@ On desktop, move the pointer over the ticket to tilt the evidence stack and shif
 
 | Entry point | What visitors can try |
 | --- | --- |
-| FastAPI website (`web.server:app`) | Animated landing page, saved reviews, policy revisions and impact, reviewer feedback, and the evaluation explorer. |
-| Streamlit demo (`app.py`) | Load a sample, classify it, read policy evidence, generate a cited draft with Groq, edit it and approve it for the current session. |
+| [Full FastAPI website](https://support-ticket-copilot.vercel.app/) | Animated landing page, saved reviews, policy revisions and impact, reviewer feedback, and the evaluation explorer. |
+| [Streamlit demo](https://abdullah775998-support-ticket-copilot.streamlit.app/) | Load a sample, classify it, read policy evidence, generate a cited draft with Groq, edit it and approve it for the current session. |
 
 ## Try it locally
 
@@ -76,7 +76,7 @@ The **Policy checklist** reads the selected evidence section and checks draft wo
 
 Open [the local evaluation explorer](http://127.0.0.1:8000/evaluation) to compare predictions and inspect ranked evidence, including misses. Regenerate its checked-in snapshot after changing the corpus or rules with `python -m src.evaluate --report data/evaluation_report.json`.
 
-The offline suite covers the original engine and Streamlit prototype plus the portfolio pages, API, ownership, saved approvals, concurrent edits and cited drafting with fixtures. Local release checks used SQLite and Chrome. The ticket workflow was exercised at 1440px and 390px, with additional layout checks at 320px, 768px and laptop widths. A live Groq completion also saved a draft with a valid policy citation in the local review editor. The included CI workflow is configured to exercise the portfolio tests on disposable PostgreSQL. Hosted CI and the public deployment still need verification.
+The offline suite covers the original engine and Streamlit prototype plus the portfolio pages, API, ownership, saved approvals, concurrent edits and cited drafting with fixtures. Local release checks used SQLite and Chrome. The ticket workflow was exercised at 1440px and 390px, with additional layout checks at 320px, 768px and laptop widths. A live Groq completion also saved a draft with a valid policy citation in the local review editor. GitHub Actions passed against disposable PostgreSQL. In the public Vercel app, a signed-out visitor generated a Groq draft citing Damage on arrival, edited and approved it, and reopened the saved review. A separate browser session received a 404 for that review. The public Streamlit demo also passed a live cited draft and approval check.
 
 To reproduce the browser check for draft replacement, run the following from the repository root with Chrome installed. It starts a temporary instance, uses a disposable SQLite database and simulates a quota error in the browser. The check exercises cancellation, retained editor text, saving, approval, reload and deletion.
 
