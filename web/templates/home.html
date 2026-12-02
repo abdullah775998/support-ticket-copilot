@@ -4,6 +4,68 @@
 <script defer src="/assets/landing.js"></script>
 {% endblock %}
 {% block content %}
+<dialog class="jet-intro" aria-label="Aircraft introduction">
+  <div class="jet-sky" aria-hidden="true">
+    <canvas></canvas>
+  </div>
+  <button type="button" class="jet-skip" autofocus>Skip intro <span aria-hidden="true">→</span></button>
+</dialog>
+<script>
+  // Decide before parsing the hero so its paper flight starts at the handoff.
+  (() => {
+    const intro = document.querySelector(".jet-intro");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const root = document.documentElement;
+    if (motion.matches || document.hidden || !intro.showModal) return;
+    let frame = 0, aircraft, deadline;
+    const canvas = intro.querySelector("canvas");
+    function finish() {
+      cancelAnimationFrame(frame);
+      clearTimeout(deadline);
+      window.removeEventListener("pagehide", finish);
+      document.removeEventListener("visibilitychange", visibility);
+      motion.removeEventListener("change", finish);
+      canvas.removeEventListener("webglcontextlost", finish);
+      aircraft?.dispose();
+      aircraft = null;
+      if (intro.open) intro.close();
+      delete root.dataset.jetIntro;
+    }
+    function visibility() { if (document.hidden) finish(); }
+    root.dataset.jetIntro = "active";
+    intro.showModal();
+    intro.querySelector("button").onclick = finish;
+    intro.oncancel = event => { event.preventDefault(); finish(); };
+    motion.addEventListener("change", finish);
+    canvas.addEventListener("webglcontextlost", finish);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", finish);
+    deadline = setTimeout(finish, 850);
+    const readyBy = performance.now() + 850;
+    import("/assets/aircraft-renderer.js").then(({createAircraft}) => {
+      if (!intro.open) return;
+      if (performance.now() > readyBy) { finish(); return; }
+      aircraft = createAircraft(canvas);
+      clearTimeout(deadline);
+      const sky = intro.querySelector(".jet-sky");
+      let start;
+      function fly(now) {
+        start ??= now;
+        const t = (now - start) / 1000;
+        if (t >= 3.3) { finish(); return; }
+        if (t < 2.8) {
+          aircraft.draw(t);
+        } else {
+          canvas.hidden = true;
+          const reveal = (t-2.8)/.5;
+          sky.style.setProperty("--wipe", (-12+127*reveal*reveal*(3-2*reveal))+"%");
+        }
+        frame = requestAnimationFrame(fly);
+      }
+      frame = requestAnimationFrame(fly);
+    }).catch(finish);
+  })();
+</script>
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="lead">
@@ -13,8 +75,18 @@
       <div class="actions"><a class="btn accent" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a><a class="quiet" href="/case-study">Explore the case study</a></div>
     </div>
     <figure class="preview" aria-label="A customer ticket paired with its policy evidence">
-      <div class="scene-label"><span class="dot"></span> Ticket / evidence</div>
-      <div class="orbit" aria-hidden="true"></div>
+      <div class="flight-lane" aria-hidden="true">
+        <div class="flight-guide"></div>
+        <div class="flight-track">
+          <div class="flight-arc">
+            <div class="paper-plane">
+              <span class="wing far-wing"></span>
+              <span class="wing near-wing"><i>Customer ticket</i></span>
+              <span class="fold"></span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="deck">
         <div class="sheet ticket">
           <div class="eyebrow"><span class="document-icon" aria-hidden="true"></span> Sample customer ticket</div>

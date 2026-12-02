@@ -10,34 +10,179 @@
 .lead .quiet { color: var(--on-navy); }
 .hero-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(20px, 4vw, 64px); align-items: center; }
 .lead { padding: 8px 0; }
-.lead h1 { margin: .17em 0 .2em; font-size: clamp(4.15rem, 7.9vw, 7.55rem); line-height: .95; letter-spacing: -.08em; }
+.lead h1 { margin: .17em 0 .2em; font-size: clamp(4.15rem, 7.9vw, 7.55rem); line-height: .95; letter-spacing: -.06em; }
 .lead h1 span, .lead h1 em { display: block; }
 .lead h1 em { font-size: 1.12em; line-height: .96; }
 .lead p { color: var(--on-navy-muted); font-size: clamp(1rem, 1.4vw, 1.18rem); max-width: 42ch; }
 .lead .actions { margin-top: 28px; }
 .preview {
-  isolation: isolate; position: relative; overflow: hidden; perspective: 1100px;
-  height: clamp(455px, 36vw, 535px); border: 1px solid #46577b; border-radius: 24px;
-  background: radial-gradient(ellipse at var(--light-x, 36%) var(--light-y, 54%), #304674 0%, transparent 54%),
-     radial-gradient(ellipse at 94% 94%, #52699b -10%, #354a78 18%, transparent 58%), var(--navy);
+  --plane-width: clamp(82px, 8vw, 118px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding-bottom: clamp(24px, 3vw, 42px);
+  border: 1px solid #62769b77;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at var(--light-x, 52%) var(--light-y, 45%), #354b7180, transparent 66%),
+    linear-gradient(135deg, #192746, #223657 72%, #2e4566);
 }
-.preview::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#cfddff0b 1px, transparent 1px),linear-gradient(90deg,#cfddff0b 1px, transparent 1px); background-size: 30px 30px; }
-.scene-label { position: absolute; top: 20px; left: 21px; display: flex; align-items: center; gap: 8px; color: var(--on-navy-muted); font-size: .65rem; }
-.scene-label .dot { background: var(--lime); width: 6px; height: 6px; }
-.orbit { width: 125%; height: 60%; border: 1px solid #c2d3ff48; position: absolute; top: 23%; left: -12%; border-radius: 50%; transform: rotate(-34deg); pointer-events: none; }
-.orbit::after { content: ""; position: absolute; inset: 8px -12px; border: 1px dashed #c2d3ff35; border-radius: inherit; }
-.deck { position: absolute; inset: 0; transform-style: preserve-3d; }
-.sheet { position: absolute; padding: clamp(18px, 2vw, 28px); border-radius: 14px; }
-.ticket { top: 15%; left: 7%; width: 71%; background: #f6f7f2; color: var(--ink); box-shadow: 0 22px 38px -12px #07102a73; transform: rotate(-5deg); }
+.preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#bbcffd33 .8px, transparent 1px);
+  background-size: 18px 18px;
+}
+.flight-lane {
+  position: relative;
+  height: clamp(78px, 7vw, 102px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.flight-guide {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  top: 45%;
+  height: 82%;
+  border-top: 1px dashed #cdd8e66b;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+/* The track is one lane wide. Its translation therefore scales with the artwork. */
+.flight-track { position: absolute; inset: 0; transform: translateX(66%); }
+.flight-arc {
+  position: absolute;
+  top: 16%;
+  width: var(--plane-width);
+  aspect-ratio: 2 / 1;
+  perspective: 600px;
+  transform: rotate(-5deg);
+}
+.paper-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-28deg);
+}
+.wing, .fold { position: absolute; left: 0; width: 100%; height: 50%; }
+.wing { background: linear-gradient(115deg, #9eabc1, #d9d8c9); }
+.wing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fffced, #d6cfb9);
+  backface-visibility: hidden;
+}
+.far-wing {
+  top: 0;
+  clip-path: polygon(0 0, 100% 100%, 25% 100%);
+  transform-origin: center bottom;
+  transform: rotateX(17deg);
+}
+.near-wing {
+  bottom: 0;
+  clip-path: polygon(25% 0, 100% 0, 4% 100%);
+  transform-origin: center top;
+  transform: rotateX(-17deg);
+}
+.near-wing::before { background: linear-gradient(158deg, #f3eedb, #b8b3a0); }
+.near-wing i {
+  position: absolute;
+  top: 13%;
+  left: 31%;
+  color: #565b67;
+  font: 600 clamp(4px, .36vw, 5.5px)/1 Manrope, sans-serif;
+  transform: rotate(-10deg);
+  backface-visibility: hidden;
+}
+.fold {
+  bottom: 0;
+  clip-path: polygon(25% 0, 100% 0, 18% 50%);
+  background: linear-gradient(170deg, #868fa3, #dad6c5 56%, #b0a996);
+  transform-origin: center top;
+  transform: rotateX(64deg);
+}
+.deck {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 0 clamp(18px, 3vw, 44px);
+}
+.sheet {
+  position: relative;
+  padding: clamp(18px, 1.6vw, 25px);
+  border-radius: 12px;
+}
+.ticket {
+  width: 86%;
+  background: #faf6e9;
+  color: var(--ink);
+  transform: rotate(-2deg);
+  box-shadow: 0 14px 32px -17px #030b24;
+}
+.ticket .eyebrow { color: #48536b; }
 .document-icon { width: 12px; height: 14px; border: 1.5px solid currentColor; border-radius: 2px; position: relative; }
 .document-icon::after { content: ""; position: absolute; inset: 3px 2px; background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px); }
-.ticket blockquote { margin: 12px 0; font: italic clamp(1.65rem, 2.3vw, 2.25rem)/1.07 var(--serif); letter-spacing: -.02em; }
-.source { width: 70%; right: 6%; bottom: 8%; background: linear-gradient(135deg, #364b83, #283a68); color: var(--on-navy); border: 1px solid #9eb0d78a; box-shadow: 0 24px 35px -12px #0a1231ac; transform: rotate(3deg); }
+.ticket blockquote {
+  margin: 10px 0 12px;
+  font: italic clamp(1.6rem, 2.3vw, 2.25rem)/1.06 var(--serif);
+  letter-spacing: -.02em;
+}
+.ticket .tag { background: #e8e4d8; color: #475067; }
+.source {
+  justify-self: end;
+  width: 84%;
+  background: #233756;
+  border: 1px solid #8193b3;
+  border-left: 3px solid #bbcca0;
+  box-shadow: 0 14px 28px -18px #040c20;
+  color: var(--on-navy);
+}
 .source .eyebrow { color: var(--lime); }
-.source h2 { font-size: clamp(1.2rem, 2vw, 1.7rem); margin: 9px 0; }
-.source p { font-size: .92rem; line-height: 1.5; color: var(--on-navy-muted); }
-.source mark { white-space: nowrap; background: var(--lime); color: var(--navy); padding-inline: 2px; }
-.source a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: -8px; font-weight: 700; color: var(--on-navy); font-size: .82rem; }
+.source h2 { font-size: clamp(1.28rem, 2vw, 1.7rem); margin: 8px 0; }
+.source p { font-size: .94rem; line-height: 1.55; color: var(--on-navy-muted); }
+.source mark {
+  display: inline-block;
+  position: relative;
+  color: #fffbea;
+  background: transparent;
+  font-weight: 740;
+}
+.source mark::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .03em;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform-origin: left;
+}
+.source a, .lead .quiet { display: inline-flex; align-items: center; min-height: 44px; }
+.source a { gap: 8px; margin-bottom: -8px; font-weight: 700; color: var(--on-navy); font-size: .82rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .flight-track { animation: travel 3s cubic-bezier(.23,.42,.55,.9) both; }
+  .flight-arc { animation: climb 3s ease-in-out both; }
+  .paper-plane { animation: roll 3s both; }
+  .source mark::after { animation: underline-policy .44s 1.7s ease-out both; }
+}
+@keyframes travel {
+  from { transform: translateX(calc(0px - var(--plane-width) - 8px)); }
+  to { transform: translateX(calc(100% + 8px)); }
+}
+@keyframes climb {
+  0% { transform: translateY(27px) rotate(-8deg); }
+  65% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes roll {
+  0%, 20% { transform: rotateX(-28deg); }
+  78%, 100% { transform: rotateX(332deg); }
+}
+@keyframes underline-policy { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero-foot { display: flex; align-items: center; gap: 18px; margin-top: clamp(25px, 4vw, 55px); }
 .rule { flex: 1; height: 1px; background: #445172; }
 .scroll-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--on-navy-muted); font-size: .84rem; font-weight: 720; text-decoration: none; }
@@ -61,45 +206,86 @@
 .measure strong { display: block; font: italic clamp(2.8rem, 4.9vw, 5rem)/1.1 var(--serif); }
 .measure span { font-size: .9rem; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .deck { transform: translateY(var(--depth, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .16s ease-out; }
-  .ticket { transform: translateZ(12px) rotate(-5deg); }
-  .source { transform: translateZ(32px) rotate(3deg); }
-  .orbit { animation: float-ring 7s ease-in-out 1 alternate; }
-  @keyframes float-ring { 50% { transform: translateY(-6px) rotate(-30deg); } }
   .steps article:hover .glyph { transform: perspective(250px) rotateY(-14deg) rotateX(8deg) translateY(-2px); }
   .glyph { transition: transform .2s ease; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lead h1 > * { animation: arrive .55s backwards; }
-  .lead h1 :nth-child(2) { animation-delay: 55ms; }
-  .lead h1 :nth-child(3) { animation-delay: 100ms; }
   .steps article:nth-child(2) { animation-delay: 60ms; }
   .steps article:nth-child(3) { animation-delay: 110ms; }
-  @keyframes arrive { from { opacity: .35; transform: translateY(10px); } }
 }
 @media (max-width: 930px) {
   .hero-grid { grid-template-columns: .9fr 1.1fr; gap: 24px; }
-  .ticket { width: 77%; }
-  .source { width: 80%; }
+  .ticket, .source { width: 94%; }
 }
 @media (max-width: 760px) {
   .hero-grid, .sectionhead { grid-template-columns: 1fr; }
   .lead h1 { font-size: clamp(3.8rem, 11.4vw, 5.4rem); }
   .lead h1 span { display: inline; }
-  .preview { height: auto; }
-  .deck { position: relative; display: grid; padding: 54px 6% 30px; gap: 8px; }
-  .sheet { position: relative; inset: auto; }
-  .source { justify-self: end; }
-  .ticket, .source { width: min(72%, 360px); }
+  .preview { --plane-width: 82px; }
+  .flight-lane { height: 74px; }
+  .deck { padding-inline: 6%; }
+  .ticket, .source { width: min(94%, 430px); }
   .steps, .measure { grid-template-columns: 1fr; }
   .measure > div + div { border-top: 1px solid #546381; padding-top: 14px; }
 }
 @media (max-width: 420px) {
-
-  .ticket { width: 90%; }
-  .source { width: 93%; }
-  .lead .actions { gap: 12px; }
+  .lead .actions { gap: 4px 14px; margin-top: 20px; }
+  .lead .accent { padding-inline: 1em; font-size: .94rem; }
+  .lead .quiet { font-size: .84rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet { transform: none; }
 }
+.jet-intro[open] {
+  animation: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  color: var(--on-navy);
+  background: transparent;
+}
+.jet-intro::backdrop { background: transparent; }
+.jet-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 52% 48%, #243655 0%, #172443 38%, var(--navy) 73%);
+  mask-image: linear-gradient(57deg, transparent calc(var(--wipe, -12%) - 4%), black calc(var(--wipe, -12%) + 4%));
+}
+.jet-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(57deg, transparent calc(var(--wipe, -12%) - 4%), #dbe7f12b var(--wipe, -12%), transparent calc(var(--wipe, -12%) + 3%));
+}
+.jet-sky canvas { width: 100%; height: 100%; }
+.jet-skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 17px;
+  border: 1px solid #8796af;
+  border-radius: 999px;
+  font: 650 .86rem Manrope, sans-serif;
+  color: var(--on-navy);
+  background: var(--navy);
+}
+.jet-skip:focus-visible { outline-color: var(--lime); }
+html[data-jet-intro] { overflow: hidden; }
+html[data-jet-intro] :is(.flight-track,.flight-arc,.paper-plane),
+html[data-jet-intro] .source mark::after { animation: none; }
+html[data-jet-intro] .flight-track { transform: translateX(calc(-100% - var(--plane-width))); }
+html[data-jet-intro] .source mark::after { transform: scaleX(0); }
