@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block assets %}
 <link rel="stylesheet" href="/assets/landing.css">
+<link rel="modulepreload" href="/assets/aircraft-renderer.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="/assets/aircraft-model.js" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="/assets/flyby-shot.js" media="(prefers-reduced-motion: no-preference)">
 <script defer src="/assets/landing.js"></script>
 {% endblock %}
 {% block content %}
