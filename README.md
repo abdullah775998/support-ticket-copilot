@@ -4,7 +4,7 @@ A full-stack portfolio project for reviewing fictional customer support tickets.
 
 ![Landing page showing a damaged-headphones ticket and the corresponding policy](docs/images/landing.png)
 
-On desktop, move the pointer over the ticket to tilt the evidence stack and shift its lighting. **Read the full policy** opens the exact handbook passage. **How it works** jumps to the review steps. Touch devices get a static composition, and the motion respects reduced-motion preferences. Font files and their open licenses ship with the site.
+The homepage opens with a silent WebGL jet flyby on each load or reload, followed by a paper plane above the sample ticket and policy evidence. Select **Skip intro** or press Escape to jump to the hero. Reduced-motion settings show the static illustration, and the hero works if WebGL is unavailable. **Read the full policy** opens the exact handbook passage.
 
 ## Choose a demo
 
